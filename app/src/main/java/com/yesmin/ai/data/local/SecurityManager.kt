@@ -41,4 +41,10 @@ class SecurityManager(context: Context) {
         set(value) = settingsPrefs.edit().putString("user_name", value).apply()
 
     var preferredLanguage: String
+        get() = settingsPrefs.getString("preferred_language", "Hinglish") ?: "Hinglish"
+        set(value) = settingsPrefs.edit().putString("preferred_language", value).apply()
 
+    companion object {
+        private const val KEY_GEMINI_API = "gemini_api_key"
+    }
+}
